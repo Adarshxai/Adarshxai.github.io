@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,16 +11,87 @@
   <meta name="keywords" content="AdarshXAI, Portfolio, Web Development, Projects">
   <meta name="author" content="AdarshXAI">
 
-  <link rel="manifest" href="manifest.webmanifest">
+  <!-- Screenshot ke mutabik manifest.json js/ folder ke andar hai -->
+  <link rel="manifest" href="js/manifest.json">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <!-- Screenshot mein maujood CSS files -->
+  <link rel="stylesheet" href="css/accessibility.css">
+  <link rel="stylesheet" href="css/preloader.css">
+  <link rel="stylesheet" href="css/scroll-progress.css">
+  <link rel="stylesheet" href="css/scroll-reveal.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/note.css">
+  <link rel="stylesheet" href="css/qr-generator.css">
+  <link rel="stylesheet" href="css/quote.css">
+  <link rel="stylesheet" href="css/widgets.css">
+  <link rel="stylesheet" href="css/back-to-top.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- Note: Agar aapke paas main style.css hai to usko neeche uncomment karein -->
+  <!-- <link rel="stylesheet" href="css/style.css"> -->
+
+  <style>
+    /* Basic Professional Fallback Layout Styles */
+    :root {
+      --bg: #080808;
+      --surface: #121212;
+      --surface-border: #242424;
+      --text: #f5f5f5;
+      --muted: #9ca3af;
+      --accent: #6366f1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+    .container { width: min(1140px, 92%); margin-inline: auto; }
+    .section { padding: 80px 0; }
+    .header { position: sticky; top: 0; z-index: 100; background: rgba(8, 8, 8, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--surface-border); }
+    .navbar { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .logo span, .logo-dot { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .button, .nav-cta, button[type="submit"], #add-note, #qr-generate, #weather-search, #search-button, #download-resume {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 8px; border: 1px solid var(--surface-border);
+      background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+    }
+    .button-secondary, #download-resume { background: transparent; color: var(--text); border-color: var(--surface-border); }
+    .button:hover, button:hover { opacity: 0.9; transform: translateY(-1px); }
+    .hero { min-height: calc(100vh - 72px); display: flex; align-items: center; position: relative; }
+    .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; margin: 16px 0; }
+    .hero-description { color: var(--muted); max-width: 580px; font-size: 1.1rem; line-height: 1.6; margin-bottom: 28px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .section-heading { margin-bottom: 40px; }
+    .section-tag { display: inline-block; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+    .section-heading h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .muted-text { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-3, .projects-grid, .tools-grid, .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card, .project-card, .tool-card, .about-card, .stat-item {
+      background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 24px;
+    }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--surface-border);
+      background: #0a0a0a; color: var(--text); font-family: inherit; margin-bottom: 12px;
+    }
+    .search-bar-inline { display: flex; gap: 8px; max-width: 500px; margin-bottom: 24px; }
+    .search-bar-inline input { margin-bottom: 0; }
+    .footer { border-top: 1px solid var(--surface-border); padding: 32px 0; }
+    .footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--surface); padding: 20px; border-bottom: 1px solid var(--surface-border); }
+    }
+  </style>
 </head>
 
 <body>
@@ -33,17 +103,12 @@
 
   <div class="scroll-progress" id="scrollProgress"></div>
 
+  <!-- HEADER -->
   <header class="header" id="header">
     <nav class="navbar container">
-
       <a href="#home" class="logo">
         Adarsh<span>X</span>AI<span class="logo-dot">.</span>
       </a>
-
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span>
-      </button>
 
       <div class="nav-links" id="navLinks">
         <a href="#home" class="nav-link active">Home</a>
@@ -54,136 +119,21 @@
       </div>
 
       <div class="nav-actions">
-        <button class="icon-button" id="themeToggle"
-          aria-label="Toggle theme">☼</button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
         <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
       </div>
-
     </nav>
   </header>
-<div class="site-search">
-  <input
-    type="search"
-    id="site-search"
-    placeholder="Search portfolio..."
-    aria-label="Search portfolio"
-  />
 
-  <button id="search-button" type="button">
-    Search
-  </button>
-
-  <div id="search-results" hidden></div>
-</div>
-  
-<section id="weather" class="weather-section">
-  <h2>Weather Updates</h2>
-
-  <div class="weather-search">
-    <input
-      type="text"
-      id="weather-city"
-      placeholder="Enter city name"
-      aria-label="Enter city name"
-    />
-
-    <button id="weather-search" type="button">
-      Search
-    </button>
-  </div>
-
-  <div id="weather-result" aria-live="polite">
-    Loading weather...
-  </div>
-</section>
-  
-<section id="world-time" class="world-time-section">
-  <h2>World Time Zones</h2>
-  <p>Live time around the world</p>
-
-  <div id="world-clock" class="world-clock-grid"></div>
-</section>
-  
-<section id="calendar" class="calendar-section">
-  <h2>My Calendar</h2>
-  <p>Explore dates and months</p>
-
-  <div id="calendar-widget"></div>
-</section>
-  
-<section id="qr-generator" class="qr-section">
-  <h2>QR Code Generator</h2>
-  <p>Create a QR Code from text or a website URL.</p>
-
-  <div class="qr-controls">
-    <input
-      type="text"
-      id="qr-input"
-      placeholder="Enter text or website URL..."
-      maxlength="1500"
-      aria-label="Text or website URL"
-    />
-
-    <button type="button" id="qr-generate">
-      Generate QR
-    </button>
-  </div>
-
-  <div id="qr-preview" class="qr-preview"></div>
-
-  <button type="button" id="qr-download" hidden>
-    Download QR
-  </button>
-
-  <p id="qr-status" aria-live="polite"></p>
-</section>
-  
-<section id="notes" class="notes-section">
-  <h2>My Notes</h2>
-  <p>Your personal notes, saved on this device.</p>
-
-  <div class="notes-form">
-    <input
-      type="text"
-      id="note-title"
-      maxlength="100"
-      placeholder="Note title"
-      aria-label="Note title"
-    />
-
-    <textarea
-      id="note-content"
-      maxlength="5000"
-      rows="5"
-      placeholder="Write your note..."
-      aria-label="Note content"
-    ></textarea>
-
-    <button type="button" id="add-note">
-      Add Note
-    </button>
-  </div>
-
-  <input
-    type="search"
-    id="note-search"
-    placeholder="Search your notes..."
-    aria-label="Search notes"
-  />
-
-  <p id="notes-status" aria-live="polite"></p>
-
-  <div id="notes-list"></div>
-</section>
-  
   <main>
 
-    <!-- HERO -->
+    <!-- HERO SECTION -->
     <section class="hero section" id="home">
       <div class="hero-grid"></div>
-
       <div class="container hero-content reveal">
-
         <div class="availability">
           <span class="status-dot"></span>
           Welcome to my digital space
@@ -203,92 +153,76 @@
         </p>
 
         <div class="hero-buttons">
-          <a href="#projects" class="button button-primary">
-            Explore Projects ↗
-          </a>
-          <a href="#about" class="button button-secondary">
-            Discover More
-          </a>
+          <a href="#projects" class="button button-primary">Explore Projects ↗</a>
+          <a href="#about" class="button button-secondary">Discover More</a>
+          <button id="download-resume" data-resume="assets/resume.pdf" type="button">
+            Download Resume ↓
+          </button>
         </div>
+        <p id="resume-status" aria-live="polite"></p>
 
         <div class="hero-bottom">
           <span>BASED IN INDIA 🇮🇳</span>
           <span>SCROLL TO EXPLORE ↓</span>
         </div>
-
       </div>
-
       <div class="hero-decoration">AX</div>
     </section>
-    <button
-  id="download-resume"
-  data-resume="assets/resume.pdf"
-  type="button">
-  Download Resume
-</button>
 
-<p id="resume-status" aria-live="polite"></p>
-
-    <!-- ABOUT -->
+    <!-- ABOUT SECTION -->
     <section class="section about-section" id="about">
       <div class="container">
-
         <div class="section-heading reveal">
           <span class="section-tag">01 / ABOUT</span>
           <h2>Beyond the <span class="muted-text">ordinary.</span></h2>
         </div>
 
-        <div class="about-grid">
-
+        <div class="grid-2 about-grid">
           <div class="about-card reveal">
             <div class="about-symbol">A.</div>
             <p class="small-label">A LITTLE ABOUT ME</p>
             <h3>Curiosity drives everything.</h3>
           </div>
 
-          <div class="about-description reveal">
-            <p>
+          <div class="card about-description reveal">
+            <p style="margin-bottom: 12px; line-height: 1.6;">
               I'm Adarsh, a curious creator interested in technology,
               digital experiences and creative ideas.
             </p>
-            <p>
+            <p style="margin-bottom: 16px; color: var(--muted); line-height: 1.6;">
               This website is my digital space to showcase projects,
               share experiments and document my journey.
             </p>
             <a href="#contact" class="text-link">Get in touch ↗</a>
           </div>
-
         </div>
 
-        <div class="stats-grid reveal">
+        <div class="stats-grid reveal" style="margin-top: 24px;">
           <div class="stat-item">
             <h3>01<span>+</span></h3>
-            <p>Creative Mindset</p>
+            <p class="muted-text">Creative Mindset</p>
           </div>
           <div class="stat-item">
             <h3>∞</h3>
-            <p>Ideas to Explore</p>
+            <p class="muted-text">Ideas to Explore</p>
           </div>
           <div class="stat-item">
             <h3>24<span>/7</span></h3>
-            <p>Curiosity</p>
+            <p class="muted-text">Curiosity</p>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- PROJECTS SECTION -->
     <section class="section projects-section" id="projects">
       <div class="container">
-
         <div class="section-heading reveal">
           <span class="section-tag">02 / SELECTED WORK</span>
           <h2>Featured <span class="muted-text">projects.</span></h2>
         </div>
 
         <div class="projects-grid" id="projectsGrid">
-
           <article class="project-card reveal">
             <div class="project-visual visual-one">
               <span>01</span>
@@ -297,7 +231,7 @@
             <div class="project-info">
               <div>
                 <h3>AdarshXAI Portfolio</h3>
-                <p>Personal website · Web Design</p>
+                <p class="muted-text">Personal website · Web Design</p>
               </div>
               <a href="#contact" aria-label="Project details">↗</a>
             </div>
@@ -311,7 +245,7 @@
             <div class="project-info">
               <div>
                 <h3>Creative Experiments</h3>
-                <p>Digital experiments · Creative</p>
+                <p class="muted-text">Digital experiments · Creative</p>
               </div>
               <a href="#contact" aria-label="Project details">↗</a>
             </div>
@@ -325,108 +259,141 @@
             <div class="project-info">
               <div>
                 <h3>Digital Playground</h3>
-                <p>Experiments · Interactive</p>
+                <p class="muted-text">Experiments · Interactive</p>
               </div>
               <a href="#contact" aria-label="Project details">↗</a>
             </div>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- TOOLS -->
+    <!-- INTERACTIVE TOOLS & DASHBOARD SECTION -->
     <section class="section tools-section" id="tools">
       <div class="container">
-
         <div class="section-heading reveal">
-          <span class="section-tag">03 / MINI TOOLS</span>
+          <span class="section-tag">03 / MINI TOOLS & WIDGETS</span>
           <h2>Useful little <span class="muted-text">things.</span></h2>
         </div>
 
-        <div class="tools-grid">
+        <!-- Unified Portfolio Search -->
+        <div class="site-search search-bar-inline">
+          <input type="search" id="site-search" placeholder="Search portfolio..." aria-label="Search portfolio">
+          <button id="search-button" type="button">Search</button>
+        </div>
+        <div id="search-results" hidden></div>
 
+        <!-- Quick Info Grid -->
+        <div class="tools-grid" style="margin-bottom: 24px;">
           <div class="tool-card reveal">
             <span class="tool-icon">◷</span>
             <h3>Digital Clock</h3>
             <div class="tool-value" id="digitalClock">00:00:00</div>
-            <p id="currentDate">Loading date...</p>
-          </div>
-
-          <div class="tool-card reveal">
-            <span class="tool-icon">✎</span>
-            <h3>Quick Notes</h3>
-            <textarea id="quickNotes" placeholder="Write your notes..."></textarea>
-            <span class="save-status" id="notesStatus">Saved locally</span>
+            <p id="currentDate" class="muted-text">Loading date...</p>
           </div>
 
           <div class="tool-card reveal">
             <span class="tool-icon">✦</span>
             <h3>Daily Inspiration</h3>
-            <p id="quoteText">Great things begin with small steps.</p>
-            <button class="text-link" id="newQuote">New Quote ↗</button>
+            <p id="quoteText" style="margin: 12px 0;">Great things begin with small steps.</p>
+            <button class="text-link" id="newQuote" type="button">New Quote ↗</button>
           </div>
 
-          <div class="tool-card reveal">
-            <span class="tool-icon">⌕</span>
-            <h3>Website Search</h3>
-            <input type="search" id="siteSearch"
-              placeholder="Search sections...">
-            <p id="searchResult">Search this portfolio</p>
+          <div class="tool-card reveal weather-section" id="weather">
+            <h3>Weather Updates</h3>
+            <div class="search-bar-inline" style="margin-top: 12px;">
+              <input type="text" id="weather-city" placeholder="Enter city name" aria-label="Enter city name">
+              <button id="weather-search" type="button">Search</button>
+            </div>
+            <div id="weather-result" aria-live="polite" class="muted-text">Loading weather...</div>
           </div>
-
         </div>
+
+        <!-- World Time & Calendar -->
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <div class="card world-time-section" id="world-time">
+            <h3>World Time Zones</h3>
+            <p class="muted-text" style="margin-bottom: 12px;">Live time around the world</p>
+            <div id="world-clock" class="world-clock-grid"></div>
+          </div>
+
+          <div class="card calendar-section" id="calendar">
+            <h3>My Calendar</h3>
+            <p class="muted-text" style="margin-bottom: 12px;">Explore dates and months</p>
+            <div id="calendar-widget"></div>
+          </div>
+        </div>
+
+        <!-- QR Generator & Notes -->
+        <div class="grid-2">
+          <div class="card qr-section" id="qr-generator">
+            <h3>QR Code Generator</h3>
+            <p class="muted-text" style="margin-bottom: 12px;">Create a QR Code from text or a website URL.</p>
+            <div class="qr-controls search-bar-inline">
+              <input type="text" id="qr-input" placeholder="Enter text or website URL..." maxlength="1500" aria-label="Text or website URL">
+              <button type="button" id="qr-generate">Generate QR</button>
+            </div>
+            <div id="qr-preview" class="qr-preview" style="margin: 16px 0;"></div>
+            <button type="button" id="qr-download" hidden>Download QR</button>
+            <p id="qr-status" aria-live="polite" class="muted-text"></p>
+          </div>
+
+          <div class="card notes-section" id="notes">
+            <h3>My Notes</h3>
+            <p class="muted-text" style="margin-bottom: 12px;">Your personal notes, saved on this device.</p>
+            <div class="notes-form">
+              <input type="text" id="note-title" maxlength="100" placeholder="Note title" aria-label="Note title">
+              <textarea id="note-content" maxlength="5000" rows="3" placeholder="Write your note..." aria-label="Note content"></textarea>
+              <button type="button" id="add-note" style="margin-bottom: 12px;">Add Note</button>
+            </div>
+            <input type="search" id="note-search" placeholder="Search your notes..." aria-label="Search notes">
+            <p id="notes-status" aria-live="polite" class="muted-text"></p>
+            <div id="notes-list"></div>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- CONTACT SECTION -->
     <section class="section contact-section" id="contact">
       <div class="container">
-
-        <div class="contact-content reveal">
+        <div class="card contact-content reveal" style="max-width: 640px; margin-inline: auto;">
           <span class="section-tag">04 / CONTACT</span>
-          <h2>Have an idea?<br>
-            <span class="muted-text">Let's connect.</span>
-          </h2>
-
-          <p>Have a question or want to say hello? Send a message.</p>
+          <h2>Have an idea?<br><span class="muted-text">Let's connect.</span></h2>
+          <p class="muted-text" style="margin: 12px 0 24px;">Have a question or want to say hello? Send a message.</p>
 
           <form id="contactForm">
-            <input type="text" id="contactName"
-              placeholder="Your name" required maxlength="80">
-
-            <input type="email" id="contactEmail"
-              placeholder="Your email" required maxlength="120">
-
-            <textarea id="contactMessage"
-              placeholder="Your message..." required maxlength="2000"></textarea>
-
-            <button class="button button-primary" type="submit">
-              Send Message ↗
-            </button>
+            <input type="text" id="contactName" placeholder="Your name" required maxlength="80">
+            <input type="email" id="contactEmail" placeholder="Your email" required maxlength="120">
+            <textarea id="contactMessage" rows="4" placeholder="Your message..." required maxlength="2000"></textarea>
+            <button class="button button-primary" type="submit">Send Message ↗</button>
           </form>
 
-          <p class="form-note">
+          <p class="form-note muted-text" style="margin-top: 12px; font-size: 0.85rem;">
             Your email app will open to send the message.
           </p>
         </div>
-
       </div>
     </section>
 
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-content">
       <a href="#home" class="logo">Adarsh<span>X</span>AI<span class="logo-dot">.</span></a>
-      <p>© <span id="year"></span> AdarshXAI. All rights reserved.</p>
+      <p class="muted-text">© <span id="year"></span> AdarshXAI. All rights reserved.</p>
       <a href="#home" class="text-link">Back to top ↑</a>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop"
-    aria-label="Back to top">↑</button>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
 
-  <script src="js/app.js"></script>
+  <!-- Screenshot ke mutabik js/ folder ke andar maujood scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/index.js"></script>
+  <script src="js/music.js"></script>
 </body>
 </html>
