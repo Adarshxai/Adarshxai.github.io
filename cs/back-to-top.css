@@ -1,0 +1,68 @@
+
+/* =================================
+   ADARSHXAI - BACK TO TOP BUTTON
+================================= */
+
+#back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 999;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+
+  color: #000;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(15px);
+
+  transition:
+    opacity .3s ease,
+    visibility .3s ease,
+    transform .3s ease,
+    background .3s ease;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  color: #fff;
+  background: #222;
+  transform: translateY(-5px);
+}
+
+#back-to-top:focus-visible {
+  outline: 3px solid #888;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  #back-to-top {
+    right: 16px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #back-to-top {
+    transition: none;
+  }
+}
