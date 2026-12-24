@@ -4,9 +4,9 @@
   --surface-2: #181818;
   --text: #f5f5f5;
   --muted: #999999;
-  --border: rgba(255,255,255,.12);
+  --border: rgba(255, 255, 255, .12);
   --accent: #ffffff;
-  --header: rgba(8,8,8,.82);
+  --header: rgba(8, 8, 8, .82);
   --font: 'DM Sans', sans-serif;
   --heading: 'Space Grotesk', sans-serif;
 }
@@ -17,9 +17,9 @@ body.light-theme {
   --surface-2: #eeeeee;
   --text: #101010;
   --muted: #666666;
-  --border: rgba(0,0,0,.13);
+  --border: rgba(0, 0, 0, .13);
   --accent: #111111;
-  --header: rgba(245,245,245,.85);
+  --header: rgba(245, 245, 245, .85);
 }
 
 * {
@@ -46,7 +46,9 @@ a {
   color: inherit;
 }
 
-button, input, textarea {
+button,
+input,
+textarea {
   font: inherit;
 }
 
@@ -82,7 +84,7 @@ button {
 .preloader {
   position: fixed;
   inset: 0;
-  background: #080808;
+  background: var(--bg);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -97,18 +99,18 @@ button {
 }
 
 .loader-logo {
-  color: white;
+  color: var(--text);
   font: 700 45px var(--heading);
 }
 
 .loader-logo span {
-  color: #888;
+  color: var(--muted);
 }
 
 .loader-line {
   width: 90px;
   height: 2px;
-  background: #333;
+  background: var(--border);
   margin-top: 18px;
   overflow: hidden;
   position: relative;
@@ -118,7 +120,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background: white;
+  background: var(--text);
   animation: loading 1.3s infinite;
 }
 
@@ -185,6 +187,9 @@ button {
   height: 39px;
   border-radius: 50%;
   font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-cta {
@@ -196,12 +201,19 @@ button {
 }
 
 .nav-cta:hover {
-  background: var(--text);
+  background: var(--accent);
   color: var(--bg);
 }
 
 .menu-toggle {
   display: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  font-size: 18px;
 }
 
 /* HERO */
@@ -227,6 +239,7 @@ button {
     linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 70px 70px;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
   mask-image: linear-gradient(to bottom, black, transparent);
 }
 
@@ -255,7 +268,7 @@ button {
 }
 
 .hero h1 {
-  font: 700 clamp(55px, 9vw, 112px)/.98 var(--heading);
+  font: 700 clamp(55px, 9vw, 112px) / .98 var(--heading);
   letter-spacing: -7px;
   margin-bottom: 28px;
 }
@@ -268,8 +281,9 @@ button {
 .gradient-text {
   display: inline-block;
   background: linear-gradient(90deg, var(--text), var(--muted));
-  color: transparent;
+  -webkit-background-clip: text;
   background-clip: text;
+  color: transparent;
 }
 
 .hero-description {
@@ -283,6 +297,7 @@ button {
   display: flex;
   gap: 15px;
   margin-top: 35px;
+  flex-wrap: wrap;
 }
 
 .button {
@@ -298,7 +313,7 @@ button {
 }
 
 .button-primary {
-  background: var(--text);
+  background: var(--accent);
   color: var(--bg);
 }
 
@@ -314,6 +329,8 @@ button {
 .hero-bottom {
   display: flex;
   justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
   max-width: 700px;
   margin-top: 100px;
   font-size: 10px;
@@ -399,6 +416,7 @@ button {
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
   margin-top: 65px;
   border-top: 1px solid var(--border);
   padding-top: 35px;
@@ -438,7 +456,7 @@ button {
 .project-visual {
   min-height: 260px;
   border-radius: 15px;
-  background: #151515;
+  background: var(--surface-2);
   border: 1px solid var(--border);
   position: relative;
   overflow: hidden;
@@ -451,39 +469,39 @@ button {
   position: absolute;
   top: 20px;
   left: 22px;
-  color: #999;
+  color: var(--muted);
   font-size: 11px;
 }
 
 .visual-one {
   min-height: 350px;
-  background: radial-gradient(circle, #343434, #101010 70%);
+  background: radial-gradient(circle, var(--surface-2), var(--bg) 75%);
 }
 
 .visual-logo {
   font: 700 clamp(70px, 12vw, 150px) var(--heading);
-  color: white;
+  color: var(--text);
   letter-spacing: -10px;
 }
 
 .visual-two {
-  background: radial-gradient(circle at center, #444, #101010 70%);
+  background: radial-gradient(circle at center, var(--surface-2), var(--bg) 75%);
 }
 
 .visual-circle {
   width: 150px;
   height: 150px;
-  border: 1px solid white;
+  border: 1px solid var(--text);
   border-radius: 50%;
-  box-shadow: 0 0 60px #777;
+  box-shadow: 0 0 60px var(--border);
 }
 
 .visual-three {
-  background: linear-gradient(135deg, #333, #090909);
+  background: linear-gradient(135deg, var(--surface-2), var(--bg));
 }
 
 .visual-text {
-  font: 700 55px/.9 var(--heading);
+  font: 700 55px / .9 var(--heading);
   letter-spacing: -3px;
 }
 
@@ -515,7 +533,7 @@ button {
 }
 
 .project-info > a:hover {
-  background: var(--text);
+  background: var(--accent);
   color: var(--bg);
 }
 
@@ -597,7 +615,7 @@ button {
 }
 
 .contact-content h2 {
-  font: 700 clamp(45px, 7vw, 75px)/1.05 var(--heading);
+  font: 700 clamp(45px, 7vw, 75px) / 1.05 var(--heading);
   letter-spacing: -4px;
   margin: 25px 0;
 }
@@ -667,7 +685,7 @@ button {
 
 .scroll-progress {
   height: 2px;
-  background: var(--text);
+  background: var(--accent);
   width: 0%;
   position: fixed;
   top: 0;
@@ -685,14 +703,14 @@ button {
   height: 45px;
   border-radius: 50%;
   border: 1px solid var(--border);
-  background: var(--text);
+  background: var(--accent);
   color: var(--bg);
   font-size: 20px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(15px);
   transition: .3s;
-  z-index: 500;
+  z-index: 999;
 }
 
 .back-to-top.show {
@@ -721,13 +739,6 @@ button {
   outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
 @keyframes loading {
   0% {
     transform: translateX(-100%);
@@ -736,9 +747,35 @@ button {
     transform: translateX(100%);
   }
 }
+
 @media (max-width: 768px) {
   .nav-links {
-    display: none; /* Ya mobile menu drawer ka style dein */
+    position: fixed;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    background: var(--header);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: .3s;
+    z-index: 998;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-cta {
+    display: none;
   }
 
   .menu-toggle {
@@ -769,3 +806,12 @@ button {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
