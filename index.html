@@ -138,6 +138,44 @@
   <p id="qr-status" aria-live="polite"></p>
 </section>
   
+<section id="notes" class="notes-section">
+  <h2>My Notes</h2>
+  <p>Your personal notes, saved on this device.</p>
+
+  <div class="notes-form">
+    <input
+      type="text"
+      id="note-title"
+      maxlength="100"
+      placeholder="Note title"
+      aria-label="Note title"
+    />
+
+    <textarea
+      id="note-content"
+      maxlength="5000"
+      rows="5"
+      placeholder="Write your note..."
+      aria-label="Note content"
+    ></textarea>
+
+    <button type="button" id="add-note">
+      Add Note
+    </button>
+  </div>
+
+  <input
+    type="search"
+    id="note-search"
+    placeholder="Search your notes..."
+    aria-label="Search notes"
+  />
+
+  <p id="notes-status" aria-live="polite"></p>
+
+  <div id="notes-list"></div>
+</section>
+  
   <main>
 
     <!-- HERO -->
