@@ -1,0 +1,54 @@
+
+/* AdarshXAI Install Prompt */
+
+.install-app-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 30px 20px;
+  margin: 30px auto;
+  max-width: 650px;
+  text-align: center;
+  background: var(--card-bg, #111);
+  border: 1px solid var(--border-color, #333);
+  border-radius: 18px;
+}
+
+#install-app {
+  padding: 13px 26px;
+  color: #000;
+  background: #fff;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+#install-app:hover {
+  transform: translateY(-3px);
+  background: #ddd;
+}
+
+#install-app:focus-visible {
+  outline: 3px solid #888;
+  outline-offset: 4px;
+}
+
+#install-status {
+  color: var(--text-secondary, #aaa);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#install-app[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #install-app {
+    transition: none;
+  }
+}
