@@ -111,6 +111,33 @@
   <div id="calendar-widget"></div>
 </section>
   
+<section id="qr-generator" class="qr-section">
+  <h2>QR Code Generator</h2>
+  <p>Create a QR Code from text or a website URL.</p>
+
+  <div class="qr-controls">
+    <input
+      type="text"
+      id="qr-input"
+      placeholder="Enter text or website URL..."
+      maxlength="1500"
+      aria-label="Text or website URL"
+    />
+
+    <button type="button" id="qr-generate">
+      Generate QR
+    </button>
+  </div>
+
+  <div id="qr-preview" class="qr-preview"></div>
+
+  <button type="button" id="qr-download" hidden>
+    Download QR
+  </button>
+
+  <p id="qr-status" aria-live="polite"></p>
+</section>
+  
   <main>
 
     <!-- HERO -->
