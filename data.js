@@ -2,12 +2,10 @@
 window.ADARSH_DATA = {
   projects: [
     { title: "Vasu's Music", category: "Music experience", status: "live", description: "A Spotify-like music experience with music shelves, search, liked songs, recently played, playlists, and local audio playback.", link: "https://muse.ai/s/vasu-s-music-web-ei6xnxr6xrxsxzvxo/kZJFZyyFuj12pL_2D1M_8o0oQCSXEMeghlhbgZEXxv8", linkLabel: "Open project", icon: "♫" },
-    { title: "Adarsh AI", category: "AI experiment", status: "concept", description: "A conversational assistant for exploring ideas and answering questions about this portfolio. Requires the Cloudflare Worker to be deployed.", link: "#assistant", linkLabel: "Try the assistant", icon: "✳" },
     { title: "Personal Portfolio", category: "Web experience", status: "live", description: "A central home for projects, interests, experiments, and ways to connect.", link: "#top", linkLabel: "You're here", icon: "A" }
   ],
   interests: [
     { name: "Web experiences", tag: "Design & build", icon: "◫" },
-    { name: "Artificial intelligence", tag: "Explore & experiment", icon: "✳" },
     { name: "Creative technology", tag: "Ideas & prototypes", icon: "⌘" },
     { name: "Music experiences", tag: "Listen & create", icon: "♫" },
     { name: "Chess", tag: "Strategy & patience", icon: "♟" },
