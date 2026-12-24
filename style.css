@@ -322,6 +322,11 @@ button {
   opacity: .85;
 }
 
+.button-secondary {
+  background: transparent;
+  color: var(--text);
+}
+
 .button-secondary:hover {
   background: var(--surface-2);
 }
@@ -543,6 +548,24 @@ button {
   background: var(--surface);
 }
 
+.search-bar-inline {
+  display: flex;
+  gap: 10px;
+  max-width: 520px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.search-bar-inline input {
+  flex: 1 1 240px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 13px 15px;
+  border-radius: 8px;
+  outline: none;
+}
+
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -590,6 +613,7 @@ button {
   border-radius: 8px;
   outline: none;
   resize: vertical;
+  margin-bottom: 12px;
 }
 
 .tool-card textarea {
