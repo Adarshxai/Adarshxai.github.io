@@ -1,0 +1,88 @@
+
+/* =================================
+   ADARSHXAI - DATA CONTROLS
+================================= */
+
+.data-controls-section {
+  padding: 75px 20px;
+}
+
+.data-controls-container {
+  width: min(100%, 750px);
+  margin: 0 auto;
+}
+
+.data-controls-card {
+  padding: 30px;
+  background: var(--card-bg, #151515);
+  border: 1px solid var(--border-color, #333);
+  border-radius: 18px;
+}
+
+.data-controls-card h2 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  margin-bottom: 12px;
+}
+
+.data-controls-card p {
+  color: var(--text-secondary, #aaa);
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.data-controls-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.data-controls-actions button {
+  flex: 1;
+  min-width: 150px;
+  padding: 13px 18px;
+  color: var(--text-color, #fff);
+  background: transparent;
+  border: 1px solid var(--border-color, #555);
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+#export-data:hover {
+  color: #000;
+  background: #fff;
+}
+
+#delete-data {
+  border-color: #a44;
+}
+
+#delete-data:hover {
+  color: #fff;
+  background: #a33;
+}
+
+#data-status {
+  margin-top: 18px;
+  color: var(--text-secondary, #aaa);
+  font-size: .9rem;
+}
+
+@media (max-width: 600px) {
+  .data-controls-section {
+    padding: 50px 16px;
+  }
+
+  .data-controls-card {
+    padding: 22px 17px;
+  }
+
+  .data-controls-actions {
+    flex-direction: column;
+  }
+
+  .data-controls-actions button {
+    width: 100%;
+  }
+}
