@@ -1,0 +1,48 @@
+
+/* AdarshXAI Site Status Indicator */
+
+#site-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 1px solid #333;
+  border-radius: 30px;
+  background: #111;
+  color: #fff;
+  font-size: 13px;
+}
+
+#site-status::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #888;
+}
+
+#site-status.is-online::before {
+  background: #39c878;
+  box-shadow: 0 0 10px #39c87880;
+}
+
+#site-status.is-offline::before {
+  background: #e05252;
+  box-shadow: 0 0 10px #e0525280;
+}
+
+#site-status-text {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #site-status.is-online::before {
+    animation: status-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
